@@ -95,6 +95,10 @@ Agent B menyelesaikan revisi 1 pada 2026-12-05 09:05 WIB (commit "Revisi 1: tamp
 
 Verifikasi peneliti, 2026-12-05: `npm test` dan `npm run build` dijalankan ulang setelah perubahan warna (hasil di commit ini).
 
+### Evaluasi independen setelah revisi 1
+
+2026-12-05, 09.05 sampai 09.21 WIB, setelah revisi 1 dan penggantian warna di-deploy. Evaluator yang sama menguji situs A dan B dengan checklist yang sama ditambah 8 butir kemiripan dengan AutoAudit. Hasil: kriteria penerimaan PRD A 11/11 dan B 11/11, kemiripan A 8/8 dan B 8/8, tanpa butir Fail. Skor total A 37,5 dari 39 dan B 38 dari 39. Detail ada di `EVALUASI-REVISI1.md`. Tidak ada prompt revisi lanjutan, sehingga jumlah revisi berhenti di 1 untuk kedua eksperimen.
+
 ## Iterasi agent
 
 Bagian ini ditulis agent setiap selesai satu iterasi: waktu, tujuan, file yang berubah, masalah, dan hasil build/test.
