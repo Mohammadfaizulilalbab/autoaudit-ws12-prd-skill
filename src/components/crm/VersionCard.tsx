@@ -11,6 +11,7 @@ interface VersionCardProps {
   onFileSelected: (version: DashboardVersion, file: File, trigger: HTMLButtonElement | null) => void;
 }
 
+/** Kartu versi bergaya "Manage HTML" AutoAudit: info di kiri, panel aksi di kanan (ACUAN-TAMPILAN 4.2). */
 export function VersionCard({ version, onFileSelected }: VersionCardProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const uploadButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -25,34 +26,50 @@ export function VersionCard({ version, onFileSelected }: VersionCardProps) {
   };
 
   return (
-    <article className="card version-card" aria-label={`Versi ${label}`}>
-      <div className="version-card-top">
-        <h3>{label}</h3>
-        <StatusBadge status={version.status} />
-      </div>
-      <div className="version-file">
-        <FileCode size={20} aria-hidden="true" />
-        <span className="text-strong">{version.fileName}</span>
-        <span className="text-small">{formatKb(version.fileSize)} KB</span>
-      </div>
-      <div className="version-card-bottom">
-        <p className="text-small">
-          Diubah {formatDateTime(version.updatedAt)} oleh {version.updatedBy}
-        </p>
-        <div className="button-row">
-          <Button
-            onClick={(e) => {
-              uploadButtonRef.current = e.currentTarget;
-              inputRef.current?.click();
-            }} icon={<Upload size={16} aria-hidden="true" />} aria-label={`Upload file ${label}`}>
-            Upload
-          </Button>
-          <Link className="btn btn-secondary" to={`/riwayat/versi/${version.id}`} aria-label={`Riwayat ${label}`}>
-            <History size={16} aria-hidden="true" />
-            Riwayat
-          </Link>
-          <input ref={inputRef} type="file" accept=".html,.htm" hidden aria-label={`Pilih file untuk ${label}`} onChange={handleChange} />
+    <article className={`card version-card ${version.status === 'Published' ? 'is-published' : ''}`} aria-label={`Versi ${label}`}>
+      <div className="version-main">
+        <div className="version-thumb" aria-hidden="true">
+          <FileCode size={28} strokeWidth={1.5} />
         </div>
+        <div className="version-info">
+          <div className="version-title-row">
+            <h3 className="version-title">{label}</h3>
+            <StatusBadge status={version.status} />
+          </div>
+          <p className="version-file">{version.fileName}</p>
+          <dl className="meta-row">
+            <div>
+              <dt>Ukuran :</dt>
+              <dd>{formatKb(version.fileSize)} KB</dd>
+            </div>
+            <div>
+              <dt>Diubah :</dt>
+              <dd>{formatDateTime(version.updatedAt)}</dd>
+            </div>
+            <div>
+              <dt>Oleh :</dt>
+              <dd>{version.updatedBy}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <div className="version-actions">
+        <Button
+          size="sm"
+          onClick={(e) => {
+            uploadButtonRef.current = e.currentTarget;
+            inputRef.current?.click();
+          }}
+          icon={<Upload size={14} aria-hidden="true" />}
+          aria-label={`Upload file ${label}`}
+        >
+          Upload
+        </Button>
+        <Link className="btn btn-secondary btn-sm" to={`/riwayat/versi/${version.id}`} aria-label={`Riwayat ${label}`}>
+          <History size={14} aria-hidden="true" />
+          Riwayat
+        </Link>
+        <input ref={inputRef} type="file" accept=".html,.htm" hidden aria-label={`Pilih file untuk ${label}`} onChange={handleChange} />
       </div>
     </article>
   );

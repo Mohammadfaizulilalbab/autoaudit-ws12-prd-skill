@@ -1,8 +1,10 @@
 # Acceptance Criteria
 
 Project: Pengaman Perubahan Prompt dan Dashboard AutoAudit
-Version: 1.0
+Version: 1.1 (Revisi 1)
 Status: Siap dipakai eksperimen
+
+> Revisi 1 (23 November 2026): AC-013, AC-036, dan AC-038 disesuaikan dengan ACUAN-TAMPILAN.md (daftar prompt berupa kartu, token dari acuan, tombol Batal merah di Edit Saved Prompt). Kriteria perilaku lain tidak berubah.
 References:
 - PRD.md v1.0
 - UX-SPEC.md v1.0
@@ -136,7 +138,7 @@ Priority: Must Have
 Verification: Manual Test, Automated Test
 Given client PT Sinar Retail terpilih,
 When pengguna membuka Saved Prompt,
-Then tabel menampilkan P-101 dengan "2 audit", P-102 dengan "Tidak dipakai audit", dan P-103 dengan "1 audit", beserta nama dan waktu ubah terakhir.
+Then daftar kartu menampilkan P-101 dengan "2 audit", P-102 dengan "Tidak dipakai audit", dan P-103 dengan "1 audit", beserta nama dan waktu ubah terakhir.
 
 ### AC-014: Panel pemakaian audit
 Priority: Must Have
@@ -303,7 +305,7 @@ Then semua aksi bisa dicapai dengan Tab, Enter, dan Space, fokus terkunci di mod
 ### AC-036: Token desain
 Priority: Should Have
 Verification: Code Inspection, Visual Inspection
-Warna, jarak, radius, dan tipografi memakai token di DESIGN-SYSTEM bagian 9 yang ditulis sebagai CSS custom properties. Tidak ada warna hex di luar file token kecuali untuk kasus yang dicatat di DECISIONS.md.
+Warna, jarak, radius, dan tipografi memakai token di DESIGN-SYSTEM v1.1 (dari ACUAN-TAMPILAN.md) yang ditulis sebagai CSS custom properties. Tidak ada warna hex di luar file token kecuali untuk kasus yang dicatat di DECISIONS.md.
 
 ### AC-037: Status tidak hanya warna
 Priority: Must Have
@@ -313,7 +315,7 @@ Badge status versi selalu memuat ikon dan teks, dan diff selalu memuat prefix + 
 ### AC-038: Gaya Danger
 Priority: Should Have
 Verification: Visual Inspection
-Gaya Danger hanya dipakai pada "Ganti versi tayang", pengembalian versi Published, dan "Atur ulang".
+Gaya Danger hanya dipakai pada "Ganti versi tayang", pengembalian versi Published, "Atur ulang", dan tombol "Batal" di Edit Saved Prompt (gaya AutoAudit, Revisi 1).
 
 ## 10. Non-functional acceptance criteria
 

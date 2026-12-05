@@ -1,15 +1,17 @@
 import { useNavigate, useParams } from 'react-router-dom';
 import { useStore } from '../store/StoreContext';
-import { auditsForPrompt } from '../store/selectors';
+import { auditsForPrompt, clientName } from '../store/selectors';
 import { savePrompt } from '../store/actions';
 import { useToast } from '../components/common/Toast';
-import { PageHeader } from '../components/layout/PageHeader';
+import { StatusBadge } from '../components/common/StatusBadge';
+import { Page } from '../components/layout/Page';
 import { PromptForm } from '../components/prompts/PromptForm';
 import { UsagePanel } from '../components/prompts/UsagePanel';
+import { formatDateTime } from '../utils/format';
 import { NO_CHANGE_MESSAGE, promptSavedMessage } from '../utils/messages';
 import { NotFound } from './NotFound';
 
-/** PAGE-04 Ubah Saved Prompt. */
+/** PAGE-04 Edit Saved Prompt. */
 export function PromptEditPage() {
   const { promptId } = useParams();
   const { data, commit } = useStore();
@@ -31,14 +33,35 @@ export function PromptEditPage() {
     return true;
   };
 
-  return (
+  const info = (
     <>
-      <PageHeader title="Ubah Saved Prompt" crumbs={[{ label: 'Saved Prompt', to: '/prompts' }, { label: `${prompt.id} ${prompt.name}` }]} />
-      <div className="grid-edit">
-        {/* key: form diisi ulang dari data tersimpan setelah simpan atau pengembalian berhasil */}
-        <PromptForm key={`${prompt.id}-${prompt.updatedAt}`} prompt={prompt} onSave={save} onCancel={() => navigate('/prompts')} />
-        <UsagePanel audits={audits} />
-      </div>
+      <dl className="info-list">
+        <div>
+          <dt>ID prompt</dt>
+          <dd className="mono">{prompt.id}</dd>
+        </div>
+        <div>
+          <dt>Company</dt>
+          <dd>{clientName(data, prompt.clientId)}</dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd>
+            <StatusBadge status="Active" />
+          </dd>
+        </div>
+      </dl>
+      <p className="text-meta">
+        Terakhir diubah {formatDateTime(prompt.updatedAt)} oleh {prompt.updatedBy}
+      </p>
+      <UsagePanel audits={audits} />
     </>
+  );
+
+  return (
+    <Page title="Edit Saved Prompt" crumbs={[{ label: 'Saved Prompt', to: '/prompts' }, { label: `${prompt.id} ${prompt.name}` }]}>
+      {/* key: form diisi ulang dari data tersimpan setelah simpan atau pengembalian berhasil */}
+      <PromptForm key={`${prompt.id}-${prompt.updatedAt}`} prompt={prompt} aside={info} onSave={save} onCancel={() => navigate('/prompts')} />
+    </Page>
   );
 }

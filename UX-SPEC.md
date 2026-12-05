@@ -1,9 +1,11 @@
 # User Experience Specification (UX-SPEC)
 
 Fitur: Pengaman Perubahan Prompt dan Dashboard AutoAudit
-Versi: 1.0
-Referensi: PRD.md v1.0
+Versi: 1.1 (Revisi 1)
+Referensi: PRD.md v1.0, ACUAN-TAMPILAN.md v1.0
 Status: Siap dipakai eksperimen
+
+> Revisi 1 (23 November 2026): kerangka halaman, letak pemilih client, tampilan daftar Saved Prompt, dan tata letak Edit Saved Prompt disesuaikan dengan ACUAN-TAMPILAN.md. Fitur, alur, dan teks pesan tidak berubah. Alasan dicatat di DECISIONS.md bagian "Revisi 1".
 
 ## 1. UX overview
 
@@ -66,10 +68,11 @@ Rute memakai hash (#/...) agar halaman tetap terbuka saat dimuat ulang di GitHub
 
 ### 3.2 Primary navigation
 
-- Sidebar kiri berisi logo teks "AutoAudit", pemilih client, menu CRM Pages, menu Saved Prompt, dan aksi Atur ulang data contoh di bagian bawah.
-- Header halaman berisi judul halaman, breadcrumb (misalnya CRM Pages / Dashboard Kinerja Sales / Riwayat v4), dan nama pengguna aktif "Raka Pradipta".
+- Sidebar kiri berisi logo teks "AutoAudit" dengan keterangan "Tiruan untuk Worksheet 12", grup menu "Company" (CRM Pages) dan "Active Agent" (Saved Prompt), serta aksi Atur ulang data contoh di bagian bawah.
+- Top bar berisi tombol menu (layar kecil), panah kembali (halaman dalam), judul halaman, pemilih client berlabel "Companies", dan pill profil pengguna aktif ("RP", "Raka", "System Implementor").
+- Breadcrumb (misalnya CRM Pages / Dashboard Kinerja Sales / Riwayat v4) tampil kecil di awal area konten halaman dalam.
 - Mengganti client di pemilih membawa pengguna ke halaman daftar dari menu yang sedang aktif.
-- Pada layar kecil, sidebar menjadi menu yang dibuka dengan tombol menu di header.
+- Di bawah 1024px, sidebar menjadi drawer yang dibuka dengan tombol menu di top bar.
 
 ## 4. Page specification
 
@@ -78,7 +81,7 @@ Rute memakai hash (#/...) agar halaman tetap terbuka saat dimuat ulang di GitHub
 Purpose: memilih dashboard client yang akan diperbarui.
 
 Information components:
-- Daftar CRM Page milik client terpilih: nama, jumlah versi, nomor versi yang sedang Published, waktu ubah terakhir.
+- Tabel CRM Page milik client terpilih dengan kolom PAGE (nama, company, ID), VERSIONS (versi Published dan jumlah versi), UPDATED (waktu ubah terakhir), dan AKSI (tombol Kelola Versi).
 
 User actions:
 - Membuka detail CRM Page.
@@ -104,16 +107,16 @@ Expected outcome: file versi hanya berubah setelah ringkasan dikonfirmasi, dan k
 Purpose: memilih prompt dan melihat sekilas apakah prompt dipakai audit.
 
 Information components:
-- Tabel prompt milik client terpilih: ID prompt, nama, kolom "Dipakai oleh" (misalnya "2 audit" atau "Tidak dipakai audit"), waktu ubah terakhir.
+- Daftar kartu prompt milik client terpilih: ID prompt, nama, cuplikan isi, "Dipakai oleh" (misalnya "2 audit" atau "Tidak dipakai audit"), waktu dan pengubah terakhir, tombol Edit dan Riwayat.
 
 User actions:
-- Membuka halaman ubah prompt.
+- Membuka halaman ubah prompt (Edit) atau riwayat prompt (Riwayat).
 
 Expected outcome: pengguna bisa membedakan prompt yang dipakai audit dari prompt duplikat sebelum mengubahnya.
 
-### PAGE-04: Ubah Saved Prompt
+### PAGE-04: Edit Saved Prompt
 
-Purpose: mengubah isi prompt dengan tahu audit mana yang akan memakai isi baru.
+Purpose: mengubah isi prompt dengan tahu audit mana yang akan memakai isi baru. Judul top bar: "Edit Saved Prompt". Kolom kiri berisi info prompt dan panel pemakaian audit, kolom kanan berisi nama, tombol, dan isi prompt.
 
 Form fields:
 
@@ -131,7 +134,7 @@ Information components:
 User actions:
 - Simpan Perubahan.
 - Batal (kembali ke PAGE-03 tanpa menyimpan).
-- Lihat Riwayat (PAGE-05 untuk prompt ini).
+- Riwayat (PAGE-05 untuk prompt ini).
 
 Expected outcome: setelah simpan, pesan menyebut audit yang akan memakai isi baru, dan riwayat bertambah satu revisi.
 
@@ -234,7 +237,7 @@ Klik Kembalikan --> MODAL-03 (atau pola MODAL-02 bila versi Published)
 - Tombol konfirmasi nonaktif sampai nomor versi diketik persis.
 
 ### 6.3 Saved Prompt
-- Panel pemakaian audit terlihat tanpa scroll pada desktop (di samping form) dan berada di atas form pada ponsel.
+- Panel pemakaian audit terlihat tanpa scroll pada desktop (kolom kiri, di samping form) dan berada di atas form pada ponsel.
 - Pesan sesudah simpan menyebut nama audit, paling banyak tiga nama lalu "dan N lainnya".
 
 ### 6.4 Riwayat
@@ -243,7 +246,7 @@ Klik Kembalikan --> MODAL-03 (atau pola MODAL-02 bila versi Published)
 
 ## 7. Responsive experience
 
-- Desktop (1024 px ke atas): sidebar tetap di kiri, PAGE-04 dua kolom (form dan panel audit), PAGE-05 dua kolom (daftar revisi dan detail).
+- Desktop (1024 px ke atas): sidebar tetap di kiri, PAGE-04 dua kolom (info dan panel audit di kiri, form di kanan), PAGE-05 dua kolom (daftar revisi dan detail).
 - Tablet (640 sampai 1023 px): sidebar menjadi menu tersembunyi, PAGE-04 dan PAGE-05 tetap dua kolom bila muat, kalau tidak bertumpuk.
 - Mobile (di bawah 640 px): semua satu kolom. Di PAGE-05 daftar revisi tampil di atas, detail di bawah. Modal memenuhi lebar layar dengan margin 16 px.
 

@@ -11,9 +11,11 @@ Laporan uji terhadap ACCEPTANCE-CRITERIA.md v1.0. Keadaan awal setiap uji adalah
 | Blocked | 2 (AC-039, AC-040: butuh deploy GitHub Pages oleh peneliti) |
 | Not Tested | 0 |
 
-Hasil akhir perintah (2026-11-21):
+Hasil akhir perintah (2026-12-05, sesudah Revisi 1):
 - `npm test`: 2 file, 65 test lulus.
 - `npm run build`: berhasil (`tsc --noEmit` tanpa error, `vite build` selesai).
+
+Status per kriteria tidak berubah setelah Revisi 1 (tampilan mengikuti ACUAN-TAMPILAN.md). Bukti uji ulang ada di bagian "Uji ulang Revisi 1" di akhir dokumen.
 
 ## Sumber bukti
 
@@ -79,3 +81,20 @@ Hasil akhir perintah (2026-11-21):
 | BUG-1 | Tombol menu dan tutup drawer tampil di desktop (aturan `.btn` menimpa `display:none`). | Selector lebih spesifik (iterasi 3). |
 | BUG-2 | Fokus kembali ke input file tersembunyi setelah modal Upload ditutup (ditemukan test AC-035). | Tujuan fokus eksplisit `returnFocusTo` (iterasi 4). |
 | BUG-3 | Di 360px, fokus awal MODAL-02 menggulung kotak peringatan keluar layar dan "(Published)" terpotong per huruf. | `focus({ preventScroll: true })` dan kolom label tabel ringkasan lebih sempit di ponsel (iterasi 5). |
+
+## Uji ulang Revisi 1 (tampilan ACUAN-TAMPILAN.md)
+
+Tanggal: 2026-11-23 dan 2026-12-05. Revisi 1 hanya mengubah tampilan dan tata letak, jadi semua test otomatis dijalankan ulang dan kriteria yang menyangkut tampilan diperiksa lagi di browser.
+
+| Criteria ID | Test Status | Bukti uji ulang | Notes |
+|---|---|---|---|
+| Semua AC berbasis test otomatis | Pass | `npm test` 65/65 lulus. Selector test yang berubah karena markup baru: label "Companies" (sebelumnya "Client"), daftar prompt berupa kartu (`li`), label field dengan bintang wajib, metadata kartu versi dalam `dl`, tombol X di modal. | Isi yang diuji (teks pesan, jumlah revisi, data tersimpan) tidak diubah. |
+| AC-013 | Pass | F "AC-013" dengan daftar kartu; B screenshot Saved Prompt 1280px dan 360px | AC-013 v1.1 menyebut "daftar kartu" (Revisi 1). |
+| AC-032 | Pass | F "AC-032", "AC-042" (pemilih client "Companies" di top bar), "AC-025" (breadcrumb) | Breadcrumb tetap ada di area konten (DECISIONS R1-1). |
+| AC-034 | Pass | S diulang pada 2026-11-23 dan 2026-12-05: 13 pemeriksaan × 3 lebar (360, 768, 1280), 0 masalah; sidebar drawer di bawah 1024px; di 1280px input nama dan tombol Edit Saved Prompt satu baris | Top bar 73,5px di desktop; di 360px top bar dua baris (select "Companies" di baris kedua). |
+| AC-035 | Pass | F "AC-035" diperbarui: urutan Tab Batal → Ganti file → Tutup (X) → Batal, Shift+Tab sebaliknya, Esc mengembalikan fokus ke tombol Upload | Tombol X baru dari ACUAN 4.6 (DECISIONS R1-6). |
+| AC-036 | Pass | C: grep hex/rgba di `src` di luar `src/styles/tokens.css`: 0 hasil | Token kini dari ACUAN-TAMPILAN.md. |
+| AC-037 | Pass | F "AC-001" (ikon di setiap pill status versi); pill juga memuat titik 6px | DECISIONS R1-5. |
+| AC-038 | Pass | C: `variant="danger"` di ResetDataModal, PublishedConfirmModal, RevisionDetail (versi Published), dan PromptForm (Batal) | AC-038 v1.1 menambahkan Batal di Edit Saved Prompt. |
+| Kontras (NFR-06) | Pass | Skrip browser menghitung rasio WCAG untuk semua teks terlihat di 8 rute dan 5 keadaan modal/diff pada 360, 768, 1280px: 0 teks di bawah ambang | Alasan primary-strong untuk teks dan tombol: DECISIONS R1-K8. |
+| Font Instrument Sans | Pass | `document.fonts.check('16px "Instrument Sans"')` = true, bobot 400/600/700 termuat | Butuh koneksi ke Google Fonts; tanpa koneksi memakai system-ui. |

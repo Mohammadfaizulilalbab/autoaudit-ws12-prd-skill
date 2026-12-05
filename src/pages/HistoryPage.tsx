@@ -5,7 +5,7 @@ import { useStore } from '../store/StoreContext';
 import { clientName, isSameAsCurrent, revisionsFor } from '../store/selectors';
 import { restoreRevision } from '../store/actions';
 import { useToast } from '../components/common/Toast';
-import { PageHeader, type Crumb } from '../components/layout/PageHeader';
+import { Page, type Crumb } from '../components/layout/Page';
 import { RevisionList } from '../components/history/RevisionList';
 import { RevisionDetail, type CurrentContent, type DetailTab } from '../components/history/RevisionDetail';
 import { RestoreModal } from '../components/history/RestoreModal';
@@ -76,8 +76,7 @@ export function HistoryPage({ targetType }: { targetType: TargetType }) {
   const cancelRestore = () => setRestoring(null);
 
   return (
-    <>
-      <PageHeader title={target.title} crumbs={target.crumbs} />
+    <Page title={target.title} crumbs={target.crumbs}>
       <div className="grid-history">
         <RevisionList revisions={revisions} selectedId={selected.id} onSelect={setSelectedId} />
         <RevisionDetail
@@ -103,6 +102,6 @@ export function HistoryPage({ targetType }: { targetType: TargetType }) {
         />
       )}
       {restoring && !target.published && <RestoreModal number={restoring.number} onConfirm={confirmRestore} onCancel={cancelRestore} />}
-    </>
+    </Page>
   );
 }

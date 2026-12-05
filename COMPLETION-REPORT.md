@@ -3,6 +3,34 @@
 Proyek: Pengaman Perubahan Prompt dan Dashboard AutoAudit (aplikasi web tiruan, Eksperimen B)
 Tanggal: 21 November 2026
 
+## Revisi 1: tampilan mengikuti ACUAN-TAMPILAN.md
+
+Tanggal: 23 November 2026 (dihentikan peneliti 09:06) dan dilanjutkan 5 Desember 2026.
+
+Yang berubah (hanya tampilan dan tata letak):
+- Font Instrument Sans dan token warna/ukuran dari acuan di `src/styles/tokens.css`; `src/styles/global.css` ditulis ulang.
+- Kerangka AutoAudit: sidebar 247px dengan logo "AutoAudit" + "Tiruan untuk Worksheet 12", grup "Company" dan "Active Agent", item aktif bergaris biru di tepi kanan; top bar putih dengan panah kembali, judul, select "Companies" (pemilih client pindah ke sini), dan pill profil "RP / Raka / System Implementor". Komponen baru `src/components/layout/Page.tsx` menggantikan `PageHeader.tsx`.
+- CRM Pages: tabel PAGE / VERSIONS / UPDATED / AKSI dengan chip ID dan tombol "Kelola Versi".
+- Detail CRM Page: kartu versi gaya "Manage HTML" (thumbnail, pill bertitik, metadata "Ukuran : … Diubah : … Oleh : …", panel aksi abu di kanan, garis hijau untuk versi Published).
+- Saved Prompt: kartu dengan kotak ikon berwarna, pill "Active", cuplikan dua baris, metadata berikon, tombol Edit (gelap) dan Riwayat.
+- Edit Saved Prompt: satu kartu dua kolom (info + panel audit di kiri, nama besar + Batal/Riwayat/Simpan Perubahan + textarea 480px di kanan).
+- Riwayat: kartu revisi dengan garis kiri biru, tab bergaya pill, warna diff dari acuan.
+- Modal radius 16px dengan kepala dan tombol X; kotak peringatan merah muda; keterangan riwayat MODAL-01 dalam kotak "Catatan"; toast kartu putih berbayang.
+- Dokumen diperbarui agar konsisten: DESIGN-SYSTEM.md v1.1, UX-SPEC.md v1.1, INTERACTION-SPEC.md v1.1, ACCEPTANCE-CRITERIA.md v1.1 (AC-013, AC-036, AC-038). Alasan di DECISIONS.md bagian "Revisi 1".
+
+Yang tidak berubah: fitur, alur, validasi, teks pesan toast/error, model data, dan penyimpanan.
+
+Bagian yang belum sama persis dengan acuan:
+- Teks dan latar tombol biru memakai `#2C5BBF` (primary-strong dari acuan), bukan `#3A7BF0`, karena teks putih di atas `#3A7BF0` hanya 3,98:1 dan PRD NFR-06 mewajibkan WCAG AA. `#3A7BF0` tetap dipakai untuk ikon, garis aktif, dan fokus.
+- Kolom kiri Edit Saved Prompt 270px (acuan sekitar 300px) dan penghitung nama ditaruh di kanan bawah input, agar nama dan tiga tombol muat satu baris di 1280px. Nama yang panjang tetap terpotong di dalam input (bisa digulir).
+- Breadcrumb kecil tetap ada di area konten (tidak ada di acuan) karena AC-032 mengujinya.
+- Teks pemakaian di kartu prompt tetap "Dipakai oleh: 2 audit" sesuai spesifikasi, bukan contoh acuan "Dipakai 2 Continuous Audit".
+- Pill status memuat titik dan ikon (acuan hanya mewajibkan titik) agar AC-037 tetap terpenuhi.
+- Input pencarian tidak dibuat (acuan menyebutnya opsional dan tidak ada fungsi pencarian).
+- Tampilan acuan diukur di desktop; tata letak ponsel (top bar dua baris, thumbnail 72 x 56px, panel aksi di bawah kartu) adalah keputusan agent.
+
+Hasil: `npm test` 65/65 lulus, `npm run build` berhasil, pemeriksaan browser 360/768/1280px tanpa scroll horizontal dan tanpa teks berkontras rendah.
+
 ## Implementation summary
 
 ### Fitur yang selesai
@@ -19,7 +47,7 @@ Tanggal: 21 November 2026
 ### Komponen yang dibuat
 
 - common: `Button`, `StatusBadge`, `Modal`, `Toast` (provider + hook), `EmptyState`, `DataTable`, `useSingleSubmit`
-- layout: `Layout` (drawer), `Sidebar`, `PageHeader` (breadcrumb), `ResetDataModal` (MODAL-04)
+- layout: `Layout` (drawer), `Sidebar`, `Page` (top bar, pemilih client "Companies", breadcrumb), `ResetDataModal` (MODAL-04)
 - crm: `VersionCard`, `SummaryTable`, `UploadSummaryModal` (MODAL-01), `PublishedConfirmModal` (MODAL-02)
 - prompts: `PromptForm`, `UsagePanel`
 - history: `RevisionList`, `RevisionDetail`, `DiffView`, `RestoreModal` (MODAL-03)
@@ -63,7 +91,7 @@ Blocked: **AC-040** (Must Have, hosting GitHub Pages) dan **AC-039** (Should Hav
 
 Karena AC-040 masih Blocked, aplikasi **belum dinyatakan selesai untuk rilis 1.0** sampai AC-040 diverifikasi di URL GitHub Pages. Semua kriteria Must Have lain lulus dengan bukti.
 
-Hasil terakhir: `npm test` 65 test lulus (2 file); `npm run build` berhasil.
+Hasil terakhir (sesudah Revisi 1): `npm test` 65 test lulus (2 file); `npm run build` berhasil.
 
 ## Known issues
 

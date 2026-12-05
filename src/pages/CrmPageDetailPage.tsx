@@ -5,7 +5,7 @@ import { useStore } from '../store/StoreContext';
 import { clientName, versionsOfPage } from '../store/selectors';
 import { uploadVersionFile } from '../store/actions';
 import { useToast } from '../components/common/Toast';
-import { PageHeader } from '../components/layout/PageHeader';
+import { Page } from '../components/layout/Page';
 import { VersionCard } from '../components/crm/VersionCard';
 import { UploadSummaryModal } from '../components/crm/UploadSummaryModal';
 import { PublishedConfirmModal } from '../components/crm/PublishedConfirmModal';
@@ -70,9 +70,13 @@ export function CrmPageDetailPage() {
   const cancel = () => setPending(null);
 
   return (
-    <>
-      <PageHeader title={page.name} crumbs={[{ label: 'CRM Pages', to: '/crm-pages' }, { label: page.name }]} />
-      <p className="text-small">Client: {client}</p>
+    <Page title="Detail CRM Page" crumbs={[{ label: 'CRM Pages', to: '/crm-pages' }, { label: page.name }]}>
+      <div className="detail-head">
+        <h2>
+          {page.name} <span className="detail-id">#{page.id}</span>
+        </h2>
+        <p className="text-meta">Client: {client}</p>
+      </div>
       <section className="card-list" aria-label="Daftar versi">
         {versions.map((v) => (
           <VersionCard key={v.id} version={v} onFileSelected={handleFileSelected} />
@@ -103,6 +107,6 @@ export function CrmPageDetailPage() {
           returnFocusTo={pending.trigger}
         />
       )}
-    </>
+    </Page>
   );
 }

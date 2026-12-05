@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { X } from 'lucide-react';
 
 interface ModalProps {
   title: string;
@@ -20,7 +21,11 @@ export function Modal({ title, onClose, children, actions, returnFocusTo }: Moda
   useEffect(() => {
     const trigger = returnFocusTo ?? (document.activeElement as HTMLElement | null);
     const dialog = dialogRef.current;
-    const initial = dialog?.querySelector<HTMLElement>('[data-autofocus]') ?? dialog?.querySelector<HTMLElement>(FOCUSABLE);
+    // Fokus awal: elemen bertanda data-autofocus, lalu tombol pertama di baris aksi (Batal), lalu elemen pertama.
+    const initial =
+      dialog?.querySelector<HTMLElement>('[data-autofocus]') ??
+      dialog?.querySelector<HTMLElement>('.modal-actions button') ??
+      dialog?.querySelector<HTMLElement>(FOCUSABLE);
     // preventScroll: judul dan peringatan tetap terlihat di layar kecil.
     initial?.focus({ preventScroll: true });
     return () => {
@@ -58,9 +63,16 @@ export function Modal({ title, onClose, children, actions, returnFocusTo }: Moda
       onMouseDown={(e) => e.target === e.currentTarget && e.preventDefault()}
     >
       <div ref={dialogRef} className="modal" role="dialog" aria-modal="true" aria-labelledby={titleId}>
-        <h2 id={titleId}>{title}</h2>
-        {children}
-        <div className="modal-actions">{actions}</div>
+        <div className="modal-header">
+          <h2 id={titleId}>{title}</h2>
+          <button type="button" className="modal-close" aria-label="Tutup" onClick={onClose}>
+            <X size={20} aria-hidden="true" />
+          </button>
+        </div>
+        <div className="modal-body">
+          {children}
+          <div className="modal-actions">{actions}</div>
+        </div>
       </div>
     </div>,
     document.body,

@@ -1,12 +1,15 @@
 # Interaction Specification
 
 Project: Pengaman Perubahan Prompt dan Dashboard AutoAudit
-Version: 1.0
+Version: 1.1 (Revisi 1)
 Status: Siap dipakai eksperimen
 References:
 - PRD.md v1.0
-- UX-SPEC.md v1.0
-- DESIGN-SYSTEM.md v1.0
+- UX-SPEC.md v1.1
+- DESIGN-SYSTEM.md v1.1
+- ACUAN-TAMPILAN.md v1.0
+
+> Revisi 1 (23 November 2026): hanya letak pemilih client, tampilan penghitung nama prompt, dan tampilan daftar prompt yang disesuaikan dengan ACUAN-TAMPILAN.md. Alur, validasi, dan teks pesan tidak berubah.
 
 ## 1. Interaction overview
 
@@ -31,7 +34,7 @@ Dokumen ini mengatur perilaku setiap interaksi: urutan langkah, validasi, teks p
 |---|---|
 | Klik menu CRM Pages | Buka #/crm-pages untuk client terpilih |
 | Klik menu Saved Prompt | Buka #/prompts untuk client terpilih |
-| Ganti client di pemilih | Buka halaman daftar dari menu yang sedang aktif untuk client baru |
+| Ganti client di pemilih "Companies" (top bar) | Buka halaman daftar dari menu yang sedang aktif untuk client baru |
 | Klik breadcrumb | Buka halaman pada tingkat tersebut |
 | Muat ulang halaman | Halaman yang sama terbuka kembali dengan data terbaru |
 | Buka rute tidak dikenal | Arahkan ke #/crm-pages |
@@ -122,14 +125,14 @@ Upload pada versi Published, atau Kembalikan revisi pada versi Published.
 
 ### 5.1 Trigger
 
-Klik baris prompt di PAGE-03.
+Klik tombol Edit atau judul kartu prompt di PAGE-03.
 
 ### 5.2 Field interaction
 
 | Field | Interaction |
 |---|---|
 | ID prompt | Baca saja, tampil sebagai teks mono |
-| Nama prompt | Input teks, maks 120 karakter, penghitung karakter tampil saat lebih dari 100 |
+| Nama prompt | Input teks, maks 120 karakter, penghitung karakter "n/120" selalu tampil (gaya AutoAudit, Revisi 1) |
 | Isi prompt | Textarea mono, maks 20.000 karakter, penghitung karakter selalu tampil di kanan bawah |
 
 ### 5.3 Validation rules
@@ -171,7 +174,7 @@ Tombol Batal kembali ke PAGE-03. Fase ini tidak memeriksa perubahan yang belum d
 
 ### 6.1 Daftar prompt
 
-Kolom "Dipakai oleh" berisi "[N] audit" bila N lebih dari 0, atau "Tidak dipakai audit" (teks text-muted) bila 0. Nilainya dihitung dari Continuous Audit yang promptId-nya sama dengan ID prompt.
+Keterangan "Dipakai oleh" di setiap kartu prompt berisi "[N] audit" bila N lebih dari 0, atau "Tidak dipakai audit" (teks redup) bila 0. Nilainya dihitung dari Continuous Audit yang promptId-nya sama dengan ID prompt.
 
 ### 6.2 Panel di PAGE-04
 
@@ -184,7 +187,7 @@ Kolom "Dipakai oleh" berisi "[N] audit" bila N lebih dari 0, atau "Tidak dipakai
 
 ### 7.1 Membuka riwayat
 
-Dari tombol Riwayat di kartu versi atau tautan Lihat Riwayat di PAGE-04. Revisi terbaru terpilih otomatis dan tab "Isi revisi" aktif.
+Dari tombol Riwayat di kartu versi, tombol Riwayat di kartu prompt (PAGE-03), atau tombol Riwayat di PAGE-04. Revisi terbaru terpilih otomatis dan tab "Isi revisi" aktif.
 
 ### 7.2 Memilih revisi
 
@@ -231,7 +234,7 @@ Teks empty state mengikuti UX-SPEC bagian 8. Empty state tidak menampilkan tombo
 ## 10. Responsive interaction
 
 - Mobile: tombol menu di header membuka sidebar sebagai drawer dengan overlay. Klik overlay, tekan Esc, atau pilih menu menutup drawer.
-- Mobile: tabel prompt tampil sebagai kartu, dan seluruh kartu bisa diketuk.
+- Daftar prompt selalu tampil sebagai kartu dengan tombol Edit dan Riwayat. Tabel CRM Pages tampil sebagai kartu di ponsel, dan seluruh baris bisa diketuk.
 - Modal pada mobile memenuhi lebar layar dikurangi margin 16px, dan tombol bertumpuk dengan tombol utama di atas.
 - Diff view boleh scroll horizontal di dalam bloknya, halaman tidak.
 

@@ -28,9 +28,7 @@ export function Layout() {
         <Sidebar open={drawerOpen} onClose={() => setDrawerOpen(false)} />
         <div className={`drawer-overlay ${drawerOpen ? 'is-open' : ''}`} onClick={() => setDrawerOpen(false)} aria-hidden="true" />
         <main className="main">
-          <div className="content">
-            <Outlet />
-          </div>
+          <Outlet />
         </main>
       </div>
     </DrawerContext.Provider>

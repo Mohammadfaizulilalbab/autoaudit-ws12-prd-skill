@@ -32,7 +32,10 @@ export function UploadSummaryModal({ pageName, versionText, status, current, nex
       }
     >
       <SummaryTable pageName={pageName} versionText={`${versionText} (${status})`} current={current} next={next} />
-      <p className="text-small">File sekarang tetap tersimpan di riwayat dan bisa dikembalikan.</p>
+      <div className="notes">
+        <span className="notes-label">Catatan</span>
+        <p>File sekarang tetap tersimpan di riwayat dan bisa dikembalikan.</p>
+      </div>
     </Modal>
   );
 }

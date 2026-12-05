@@ -72,7 +72,7 @@ describe('data contoh dan navigasi', () => {
 
   it('AC-042: mengganti client di halaman detail membuka daftar CRM Pages client baru', async () => {
     const user = renderApp('/crm-pages/page-sales');
-    await user.selectOptions(screen.getByLabelText('Client'), 'c2');
+    await user.selectOptions(screen.getByLabelText('Companies'), 'c2');
     expect(screen.getByTestId('location')).toHaveTextContent('/crm-pages');
     expect(screen.getByRole('link', { name: 'Dashboard Booking Servis' })).toBeInTheDocument();
     expect(stored().selectedClientId).toBe('c2');
@@ -114,7 +114,7 @@ describe('Upload versi dashboard', () => {
     expect(within(cards[1]).getByText('Published').querySelector('svg')).toBeInTheDocument();
     expect(within(cards[2]).getByText('Archived').querySelector('svg')).toBeInTheDocument();
     expect(within(cards[1]).getByText('dashboard-sales-v4.html')).toBeInTheDocument();
-    expect(within(cards[1]).getByText(/oleh Dimas \(System Implementor\)/)).toBeInTheDocument();
+    expect(within(cards[1]).getByText('Dimas (System Implementor)')).toBeInTheDocument();
     expect(within(cards[1]).getByRole('button', { name: 'Upload file v4' })).toBeInTheDocument();
     expect(within(cards[1]).getByRole('link', { name: 'Riwayat v4' })).toBeInTheDocument();
   });
@@ -149,7 +149,7 @@ describe('Upload versi dashboard', () => {
     await user.click(within(dialog).getByRole('button', { name: 'Ganti file' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(within(card('v5')).getByText('dashboard-baru.html')).toBeInTheDocument();
-    expect(within(card('v5')).getByText(/oleh Raka Pradipta \(System Implementor\)/)).toBeInTheDocument();
+    expect(within(card('v5')).getByText('Raka Pradipta (System Implementor)')).toBeInTheDocument();
     expect(screen.getByText('File v5 diganti dengan dashboard-baru.html. File lama tersimpan di riwayat.')).toBeInTheDocument();
     const revisions = stored().revisions.filter((r) => r.targetId === 'ver-sales-5');
     expect(revisions).toHaveLength(2);
@@ -221,11 +221,16 @@ describe('Upload versi dashboard', () => {
     expect(dialog).toHaveAttribute('aria-modal', 'true');
     const cancel = within(dialog).getByRole('button', { name: 'Batal' });
     const ok = within(dialog).getByRole('button', { name: 'Ganti file' });
+    const close = within(dialog).getByRole('button', { name: 'Tutup' });
     expect(cancel).toHaveFocus();
     await user.tab();
     expect(ok).toHaveFocus();
     await user.tab();
+    expect(close).toHaveFocus();
+    await user.tab();
     expect(cancel).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(close).toHaveFocus();
     await user.tab({ shift: true });
     expect(ok).toHaveFocus();
     await user.keyboard('{Escape}');
@@ -251,7 +256,7 @@ describe('Upload versi dashboard', () => {
 describe('Saved Prompt', () => {
   it('AC-013: daftar prompt dengan kolom Dipakai oleh', () => {
     renderApp('/prompts');
-    const row = (id: string) => screen.getByText(id).closest('tr')!;
+    const row = (id: string) => screen.getByText(id).closest('li')!;
     expect(within(row('P-101')).getByText('2 audit')).toBeInTheDocument();
     expect(within(row('P-102')).getByText('Tidak dipakai audit')).toBeInTheDocument();
     expect(within(row('P-103')).getByText('1 audit')).toBeInTheDocument();
@@ -276,7 +281,7 @@ describe('Saved Prompt', () => {
 
   it('AC-016: simpan prompt yang dipakai audit menyebut audit di toast dan menambah revisi', async () => {
     const user = renderApp('/prompts/P-101');
-    await user.type(screen.getByLabelText('Isi prompt'), '\n6. Aturan baru.');
+    await user.type(screen.getByLabelText(/^Isi prompt/), '\n6. Aturan baru.');
     await user.click(screen.getByRole('button', { name: 'Simpan Perubahan' }));
     expect(
       screen.getByText(
@@ -287,35 +292,35 @@ describe('Saved Prompt', () => {
     expect(revisions).toHaveLength(3);
     expect(revisions[2].action).toBe('Disimpan');
     expect(stored().prompts.find((p) => p.id === 'P-101')!.content).toContain('6. Aturan baru.');
-    expect(screen.getByLabelText('Isi prompt')).toHaveValue(stored().prompts.find((p) => p.id === 'P-101')!.content);
+    expect(screen.getByLabelText(/^Isi prompt/)).toHaveValue(stored().prompts.find((p) => p.id === 'P-101')!.content);
     expect(screen.getByText(/oleh Raka Pradipta \(System Implementor\)/)).toBeInTheDocument();
   });
 
   it('AC-017: simpan prompt yang tidak dipakai audit', async () => {
     const user = renderApp('/prompts/P-102');
-    await user.type(screen.getByLabelText('Isi prompt'), ' tambahan');
+    await user.type(screen.getByLabelText(/^Isi prompt/), ' tambahan');
     await user.click(screen.getByRole('button', { name: 'Simpan Perubahan' }));
     expect(screen.getByText('Perubahan disimpan. Prompt ini belum dipakai Continuous Audit mana pun.')).toBeInTheDocument();
   });
 
   it('AC-020: audit nonaktif disebut dengan "(nonaktif)"', async () => {
     const user = renderApp('/prompts/P-103');
-    await user.type(screen.getByLabelText('Isi prompt'), ' tambahan');
+    await user.type(screen.getByLabelText(/^Isi prompt/), ' tambahan');
     await user.click(screen.getByRole('button', { name: 'Simpan Perubahan' }));
     expect(screen.getByTestId('toast-success')).toHaveTextContent('Audit Follow Up Mingguan (Jumat 08.00) (nonaktif)');
   });
 
   it('AC-018: nama atau isi kosong ditolak dengan pesan di field, input lain tetap, tanpa revisi', async () => {
     const user = renderApp('/prompts/P-101');
-    const name = screen.getByLabelText('Nama prompt');
-    const content = screen.getByLabelText('Isi prompt');
+    const name = screen.getByLabelText(/^Nama prompt/);
+    const content = screen.getByLabelText(/^Isi prompt/);
     await user.clear(name);
     await user.type(name, '   ');
     await user.click(screen.getByRole('button', { name: 'Simpan Perubahan' }));
     expect(screen.getByText('Nama prompt wajib diisi.')).toBeInTheDocument();
     expect(name).toHaveFocus();
     expect(name).toHaveAttribute('aria-invalid', 'true');
-    expect(name).toHaveAccessibleDescription('Nama prompt wajib diisi.');
+    expect(name).toHaveAccessibleDescription(/Nama prompt wajib diisi\./);
     expect(content).toHaveValue(stored().prompts.find((p) => p.id === 'P-101')!.content);
 
     await user.type(name, 'Nama baru');
@@ -338,20 +343,20 @@ describe('Saved Prompt', () => {
   it('AC-031: tulis localStorage gagal saat simpan prompt, ketikan tetap dan data lama tetap', async () => {
     const user = renderApp('/prompts/P-101');
     const before = localStorage.getItem(STORAGE_KEY);
-    await user.type(screen.getByLabelText('Isi prompt'), ' tambahan');
+    await user.type(screen.getByLabelText(/^Isi prompt/), ' tambahan');
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new DOMException('penuh', 'QuotaExceededError');
     });
     await user.click(screen.getByRole('button', { name: 'Simpan Perubahan' }));
     expect(screen.getByTestId('toast-error')).toHaveTextContent('Perubahan gagal disimpan');
-    expect(screen.getByLabelText('Isi prompt')).toHaveValue(`${createSeedData().prompts[0].content} tambahan`);
+    expect(screen.getByLabelText(/^Isi prompt/)).toHaveValue(`${createSeedData().prompts[0].content} tambahan`);
     expect(screen.getByText(/oleh Dimas \(System Implementor\)/)).toBeInTheDocument();
     expect(localStorage.getItem(STORAGE_KEY)).toBe(before);
   });
 
   it('Batal kembali ke daftar tanpa menyimpan', async () => {
     const user = renderApp('/prompts/P-101');
-    await user.type(screen.getByLabelText('Isi prompt'), ' tambahan');
+    await user.type(screen.getByLabelText(/^Isi prompt/), ' tambahan');
     await user.click(screen.getByRole('button', { name: 'Batal' }));
     expect(screen.getByTestId('location')).toHaveTextContent('/prompts');
     expect(revisionCount('P-101')).toBe(2);
@@ -455,7 +460,7 @@ describe('Riwayat dan pengembalian', () => {
 
   it('AC-044: nomor revisi per objek tidak saling memengaruhi', async () => {
     const user = renderApp('/prompts/P-101');
-    await user.type(screen.getByLabelText('Isi prompt'), ' x');
+    await user.type(screen.getByLabelText(/^Isi prompt/), ' x');
     await user.click(screen.getByRole('button', { name: 'Simpan Perubahan' }));
     expect(revisionCount('P-101')).toBe(3);
     expect(revisionCount('ver-sales-4')).toBe(2);

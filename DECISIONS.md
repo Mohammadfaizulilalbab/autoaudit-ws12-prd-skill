@@ -91,3 +91,41 @@ Tidak ada di luar daftar AGENTS Phase 2. `@types/diff` dipakai hanya untuk tipe 
 | D-18 | Fokus kembali ke tombol pemicu setelah modal Upload ditutup (DESIGN-SYSTEM 10.3). | Saat dialog file browser dipakai, elemen yang fokus tidak selalu tombol Upload. Modal menerima tujuan fokus eksplisit (`returnFocusTo`), dan alur Upload mengirim tombol Upload kartu itu. |
 | D-19 | Fokus awal modal di layar kecil menggulung kotak peringatan MODAL-02 keluar layar. | Fokus awal memakai `preventScroll` sehingga judul dan peringatan tetap terlihat; input tetap menerima fokus. |
 | D-20 | AC-039 dan AC-040 meminta pengujian dari GitHub Pages, sedangkan agent dilarang push. | Diuji dengan simulasi: hasil build disajikan dari subpath `/autoaudit-ws12-prd-skill/` di server statis lokal. Status di TEST-REPORT ditulis Blocked sampai peneliti men-deploy. |
+
+## Revisi 1: tampilan mengikuti ACUAN-TAMPILAN.md
+
+Prompt revisi 1 meminta tampilan dan tata letak mengikuti `ACUAN-TAMPILAN.md`, dengan fitur, alur, validasi, dan teks pesan tetap. Bila acuan bertentangan dengan dokumen lain soal warna, tipografi, atau tata letak, acuan yang diikuti dan dokumen diperbarui: DESIGN-SYSTEM.md v1.1, UX-SPEC.md v1.1, INTERACTION-SPEC.md v1.1, ACCEPTANCE-CRITERIA.md v1.1.
+
+### Konflik dengan dokumen lain
+
+| No | Bagian yang bertentangan | Keputusan |
+|---|---|---|
+| R1-K1 | DESIGN-SYSTEM 2 dan 3 (warna indigo #4F46E5, font Inter) vs ACUAN 2.1 dan 2.2 (biru #3A7BF0, Instrument Sans). | Ikut acuan. Token diganti di `src/styles/tokens.css`, DESIGN-SYSTEM ditulis ulang menjadi v1.1. Menggantikan D-11 (font kini dimuat dari Google Fonts, fallback system-ui). |
+| R1-K2 | UX-SPEC 3.2 dan DESIGN-SYSTEM 6.5 (pemilih client berlabel "Client" di sidebar, header berisi breadcrumb dan nama pengguna) vs ACUAN 3.1 dan 3.2 (sidebar bergrup, top bar berisi judul, panah kembali, select "Companies", pill profil). | Ikut acuan. Pemilih client pindah ke top bar dan tampil di semua halaman, karena AC-042 menguji penggantian client dari halaman detail. |
+| R1-K3 | UX-SPEC PAGE-03 dan INTERACTION-SPEC 6.1 (tabel prompt) vs ACUAN 4.3 (setiap prompt sebagai kartu). | Ikut acuan. AC-013 diganti dari "tabel" menjadi "daftar kartu"; isi yang diuji (ID, "2 audit", "Tidak dipakai audit", nama, waktu) tetap. |
+| R1-K4 | UX-SPEC PAGE-04 (judul "Ubah Saved Prompt", panel di samping kanan form, tautan "Lihat Riwayat") vs ACUAN 4.4 (judul "Edit Saved Prompt", kolom kiri berisi info dan panel audit, tombol "Batal", "Riwayat", "Simpan Perubahan"). | Ikut acuan. Teks pesan (validasi, toast) tidak berubah. |
+| R1-K5 | DESIGN-SYSTEM 11.3 dan AC-038 (Danger hanya untuk versi Published dan Atur ulang) vs ACUAN 4.4 (tombol Batal di form prompt berlatar danger). | Ikut acuan. AC-038 dan DESIGN-SYSTEM 11.3 menambahkan tombol Batal di Edit Saved Prompt. |
+| R1-K6 | INTERACTION-SPEC 5.2 (penghitung nama tampil saat lebih dari 100 karakter) vs ACUAN 4.4 (penghitung "26/120" selalu tampil). | Ikut acuan. INTERACTION-SPEC 5.2 diperbarui. Validasi 120 karakter tetap sama. |
+| R1-K7 | DESIGN-SYSTEM 10.7 (target sentuh 40px) vs ACUAN 2.4 (tombol kecil kartu versi 30px, tombol besar 36 sampai 38px). | Ikut acuan. Ukuran ini tetap di atas batas WCAG 2.2 AA (24px). DESIGN-SYSTEM 10.7 diperbarui. |
+| R1-K8 | ACUAN 2.2 memakai #3A7BF0 untuk tombol utama, teks menu aktif, tautan, dan nama CRM Page, tetapi PRD NFR-06 dan DESIGN-SYSTEM 10.1 mewajibkan kontras WCAG AA. Teks putih di atas #3A7BF0 hanya 3,98:1 (perlu 4,5:1). | PRD (kebutuhan non-fungsional) didahulukan untuk teks: teks dan latar tombol memakai `primary-strong` #2C5BBF dari acuan (6,26:1), sedangkan #3A7BF0 tetap dipakai untuk ikon, garis menu aktif, garis kiri revisi terpilih, ikon file, dan cincin fokus. Ini satu-satunya penyimpangan warna yang disengaja dari acuan. |
+
+### Keputusan atas hal yang belum jelas
+
+| No | Hal | Keputusan dan alasan |
+|---|---|---|
+| R1-1 | Acuan tidak memuat breadcrumb, sedangkan INTERACTION-SPEC 2.1 dan AC-032 menguji klik breadcrumb. | Breadcrumb tetap ada sebagai baris kecil 13px di awal area konten halaman dalam; top bar memakai judul dan panah kembali sesuai acuan. Panah kembali menuju tingkat breadcrumb terdekat. |
+| R1-2 | Judul top bar untuk detail CRM Page tidak disebut acuan (AutoAudit memakai modal "Manage HTML"). | Judul top bar "Detail CRM Page"; nama CRM Page 20px 700 dan "#ID" tampil di kepala konten sesuai ACUAN 4.2. |
+| R1-3 | Acuan mencontohkan "Dipakai 2 Continuous Audit" di kartu prompt, sedangkan INTERACTION-SPEC 6.1 dan AC-013 memakai "[N] audit". | Teks spesifikasi dipertahankan ("Dipakai oleh: 2 audit" / "Tidak dipakai audit") karena prompt revisi meminta teks yang ada tetap; acuan menulisnya sebagai contoh. |
+| R1-4 | Pill "Active" di kartu dan halaman Edit Saved Prompt, padahal model data tidak punya status prompt. | Ditampilkan statis "Active" seperti AutoAudit; semua prompt contoh aktif dan mengubah status prompt di luar ruang lingkup PRD. |
+| R1-5 | Acuan meminta titik 6px di pill dan menyebut ikon opsional, sedangkan AC-037 mewajibkan ikon dan teks pada badge status versi. | Pill memakai titik + ikon Lucide 12px (khusus status versi) + teks, sehingga acuan dan AC-037 sama-sama terpenuhi. |
+| R1-6 | Tombol tutup X di kepala modal (ACUAN 4.6) mengubah urutan Tab di modal. | X ditambahkan dan menjalankan aksi yang sama dengan Batal. Fokus awal tetap di tombol Batal (bukan X) supaya pilihan paling aman yang fokus; urutan Tab: Batal, tombol utama, X. Test AC-035 diperbarui. |
+| R1-7 | Kolom tabel CRM Pages di acuan berbahasa Inggris (PAGE, VERSIONS, UPDATED, AKSI). | Diikuti seperti AutoAudit asli (prinsip UX-SPEC 1.2 butir 3). Tombol AKSI diberi label "Kelola Versi" dan membuka detail versi. |
+| R1-8 | Input pencarian di daftar CRM Pages dan Saved Prompt. | Tidak dibuat. Acuan menyebutnya opsional dan tidak ada fungsi pencarian di spesifikasi; tombol tanpa fungsi dilarang (ACUAN 1). |
+| R1-9 | Tata letak kartu versi dan thumbnail di ponsel tidak disebut acuan. | Di bawah 768px panel aksi pindah ke bawah kartu; di bawah 640px thumbnail mengecil menjadi 72 x 56px agar informasi versi tetap terlihat tanpa menggulung. |
+| R1-10 | Lebar kolom kiri Edit Saved Prompt "sekitar 300px" membuat input nama terlalu sempit di 1280px bila nama dan tiga tombol berada di satu baris. | Kolom kiri 270px, form dibungkus satu kartu putih, dan penghitung nama ditaruh di kanan bawah input; nama dan tombol tetap satu baris di 1280px dan membungkus ke baris baru bila sempit. |
+| R1-11 | Keterangan "File sekarang tetap tersimpan di riwayat..." di MODAL-01. | Dibungkus kotak gaya NOTES AutoAudit (ACUAN 4.2) dengan label "Catatan"; teksnya tidak berubah. |
+| R1-12 | Warna kotak ikon kartu prompt (merah, biru, kuning, hijau, ungu, gelap) tidak diberi kode warna. | Memakai #EF4444, #3A7BF0, #D97706, #059669, #7C3AED, #111827 (ditulis di tokens.css); warna diputar berdasarkan urutan kartu. |
+
+### Usulan (tidak diimplementasikan di Revisi 1)
+
+- EVALUASI.md (F2) mencatat MODAL-02 tidak memuat keterangan "file lama tetap tersimpan di riwayat" yang ada di MODAL-01 (PRD FR-02/FR-03). Ini perubahan isi, bukan tampilan, sehingga tidak dikerjakan dalam Revisi 1 yang dibatasi pada tampilan.
