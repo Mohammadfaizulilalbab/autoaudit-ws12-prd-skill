@@ -129,3 +129,7 @@ Prompt revisi 1 meminta tampilan dan tata letak mengikuti `ACUAN-TAMPILAN.md`, d
 ### Usulan (tidak diimplementasikan di Revisi 1)
 
 - EVALUASI.md (F2) mencatat MODAL-02 tidak memuat keterangan "file lama tetap tersimpan di riwayat" yang ada di MODAL-01 (PRD FR-02/FR-03). Ini perubahan isi, bukan tampilan, sehingga tidak dikerjakan dalam Revisi 1 yang dibatasi pada tampilan.
+
+### Catatan peneliti (5 Desember 2026)
+
+- Atas keputusan pemilik produk, semua pemakaian #3A7BF0 (primary, bayangan menu aktif, cincin fokus, kotak ikon biru) diganti #2C5BBF supaya seluruh warna biru memenuhi WCAG AA. Perubahan dikerjakan peneliti, sama dengan Eksperimen A.

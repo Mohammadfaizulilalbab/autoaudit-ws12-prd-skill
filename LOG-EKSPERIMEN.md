@@ -87,6 +87,14 @@ Lanjutkan Revisi 1 dari titik terakhir. Pengerjaan dihentikan peneliti pada 23 N
 
 Jeda ini tidak dihitung sebagai waktu pengembangan dan tidak dihitung sebagai revisi baru.
 
+### Revisi 1 selesai dan perubahan warna primary oleh peneliti
+
+Agent B menyelesaikan revisi 1 pada 2026-12-05 09:05 WIB (commit "Revisi 1: tampilan mengikuti ACUAN-TAMPILAN AutoAudit"). Waktu kerja revisi sekitar 37 menit: 32 menit pada 23 November (08:34 sampai 09:06) dan 5 menit pada 5 Desember (09:00 sampai 09:05). Tanpa diminta, agent sudah memakai #2C5BBF untuk teks dan latar tombol karena PRD NFR-06 mewajibkan kontras WCAG AA, dan menyisakan #3A7BF0 untuk elemen non-teks.
+
+2026-12-05: atas keputusan pemilik produk, sisa pemakaian #3A7BF0 diganti #2C5BBF oleh peneliti, sama dengan Eksperimen A dan tidak dihitung sebagai prompt revisi. Yang berubah: empat token di `src/styles/tokens.css`, tabel warna dan catatan kontras di `DESIGN-SYSTEM.md`, catatan peneliti di `DECISIONS.md`, dan tabel warna di `ACUAN-TAMPILAN.md`.
+
+Verifikasi peneliti, 2026-12-05: `npm test` dan `npm run build` dijalankan ulang setelah perubahan warna (hasil di commit ini).
+
 ## Iterasi agent
 
 Bagian ini ditulis agent setiap selesai satu iterasi: waktu, tujuan, file yang berubah, masalah, dan hasil build/test.

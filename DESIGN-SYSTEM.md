@@ -35,14 +35,14 @@ Meniru tampilan AutoAudit asli: alat kerja admin yang terang, sidebar abu sangat
 | text-body | #374151 | Teks tombol outline, teks umum |
 | text-muted | #4B5563 | Menu tidak aktif, label grup sidebar |
 | text-meta | #475569 | Metadata kecil, pill netral |
-| primary | #3A7BF0 | Ikon aktif, garis menu aktif, cincin fokus, ikon file |
+| primary | #2C5BBF | Ikon aktif, garis menu aktif, cincin fokus, ikon file |
 | primary-strong | #2C5BBF | Latar tombol utama (dengan bayangan rgba(38,96,190,0.6) 0 8px 15px -5px), teks menu aktif, tautan, nama CRM Page |
-| nav-active-bg | #F8FBFF | Latar menu aktif dan revisi terpilih, dengan bayangan rgba(58,123,240,0.08) 0 4px 10px |
+| nav-active-bg | #F8FBFF | Latar menu aktif dan revisi terpilih, dengan bayangan rgba(44,91,191,0.08) 0 4px 10px |
 | dark | #111827 | Tombol Edit dan Simpan Perubahan |
 | danger | #DC2626 | Tombol Batal di form prompt dan aksi berbahaya |
 | panel | #F3F4F6 | Panel aksi kartu versi, header tabel, wadah tab |
 
-Catatan kontras: teks putih di atas #3A7BF0 hanya 3,98:1 (di bawah WCAG AA 4,5:1). Karena itu teks dan latar tombol memakai primary-strong (6,26:1), sedangkan #3A7BF0 dipakai untuk elemen non-teks. Lihat DECISIONS R1-3.
+Catatan kontras: teks putih di atas #3A7BF0 (biru asli AutoAudit) hanya 3,98:1, di bawah WCAG AA 4,5:1. Pada Revisi 1 agent memakai primary-strong #2C5BBF (6,26:1) untuk teks dan latar tombol, dan #3A7BF0 untuk elemen non-teks (DECISIONS R1-3). Pada 5 Desember 2026 pemilik produk memutuskan semua pemakaian #3A7BF0 diganti #2C5BBF.
 
 ### 2.2 Pill status (ACUAN-TAMPILAN 2.3)
 
@@ -61,7 +61,7 @@ Draft dan Archived dibedakan dengan teks dan ikon (pencil, archive). Published m
 | info-bg / info-border | #EFF6FF / #DBEAFE | Keterangan panel pemakaian audit |
 | notes-bg / notes-border / notes-label | #FFFDF7 / #FDE68A / #B45309 | Kotak "Catatan" bergaya NOTES AutoAudit |
 | avatar-bg / avatar-text | #FEF3C7 / #92400E | Lingkaran inisial profil |
-| icon-box (merah, biru, kuning, hijau, ungu, gelap) | #EF4444, #3A7BF0, #D97706, #059669, #7C3AED, #111827 | Kotak ikon kartu Saved Prompt |
+| icon-box (merah, biru, kuning, hijau, ungu, gelap) | #EF4444, #2C5BBF, #D97706, #059669, #7C3AED, #111827 | Kotak ikon kartu Saved Prompt |
 
 ### 2.4 Diff colors (ACUAN-TAMPILAN 4.5)
 

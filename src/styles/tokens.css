@@ -16,12 +16,12 @@
 
   /* Biru AutoAudit. --color-primary untuk ikon, garis aktif, dan fokus.
      Teks dan latar tombol memakai --color-primary-strong agar kontras WCAG AA (DECISIONS R1-3). */
-  --color-primary: #3a7bf0;
+  --color-primary: #2c5bbf;
   --color-primary-strong: #2c5bbf;
   --color-nav-active-bg: #f8fbff;
-  --shadow-nav-active: 0 4px 10px rgba(58, 123, 240, 0.08);
+  --shadow-nav-active: 0 4px 10px rgba(44, 91, 191, 0.08);
   --shadow-primary-strong: 0 8px 15px -5px rgba(38, 96, 190, 0.6);
-  --color-focus-ring: rgba(58, 123, 240, 0.25);
+  --color-focus-ring: rgba(44, 91, 191, 0.25);
 
   --color-dark: #111827;
   --color-dark-hover: #1f2937;
@@ -68,7 +68,7 @@
 
   /* Kotak ikon kartu Saved Prompt */
   --icon-box-red: #ef4444;
-  --icon-box-blue: #3a7bf0;
+  --icon-box-blue: #2c5bbf;
   --icon-box-yellow: #d97706;
   --icon-box-green: #059669;
   --icon-box-purple: #7c3aed;
